@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Morelos Cantina Grill — family-owned Mexican cantina in Lake Charles, LA. Handmade salsas, fresh ceviche, sizzling fajitas, 2-for-1 margaritas, and a full sports bar.">
+<meta name="theme-color" content="#C1622D">
+<meta property="og:title" content="Morelos Cantina Grill — Lake Charles, LA">
+<meta property="og:description" content="Family-owned Mexican cantina. Fresh, made-to-order plates and a full bar in Lake Charles.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Morelos Cantina Grill — Lake Charles, LA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#F7EFE2;color:#241A14;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#E6DACB}
+::-webkit-scrollbar-thumb{background:#C1622D;border-radius:3px}
+:root{
+  --clay:#C1622D;--clay-dark:#8B4720;--clay-pale:#FBEEE3;
+  --agave:#1F6F5C;--agave-dark:#123F30;--agave-pale:#E9F1EC;
+  --ink:#241A14;--muted:#6B5D50;--line:#E6DACB;
+  --cream:#F7EFE2;--white:#FFFFFF;
+  --shadow:0 1px 3px rgba(36,26,20,.06),0 6px 20px rgba(36,26,20,.07);
+  --shadow-lg:0 4px 14px rgba(36,26,20,.10),0 20px 42px rgba(36,26,20,.12);
+  --r:12px;
+  --font-serif:"Fraunces",Georgia,serif;
+  --font-sans:"Inter",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",monospace;
+}
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:300;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(247,239,226,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
+#nav.stuck{border-color:var(--line);box-shadow:0 2px 14px rgba(36,26,20,.08)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:38px;height:38px;border-radius:10px;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 1px var(--line)}
+.logo-mark img{width:100%;height:100%;object-fit:cover}
+.logo-words strong{font-family:var(--font-serif);font-size:1.08rem;font-weight:700;display:block;line-height:1.1;color:var(--ink)}
+.logo-words small{font-size:.66rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;display:block}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{padding:8px 14px;border-radius:8px;font-size:.87rem;font-weight:500;color:var(--muted);transition:background .15s,color .15s}
+.nav-links a:hover{background:var(--clay-pale);color:var(--clay-dark)}
+.nav-cta{background:var(--clay)!important;color:#fff!important;padding:9px 20px!important;border-radius:8px;font-weight:600!important;transition:background .15s,transform .12s,box-shadow .12s!important}
+.nav-cta:hover{background:var(--clay-dark)!important;transform:translateY(-1px);box-shadow:0 4px 14px rgba(193,98,45,.38)!important}
+#hambtn{display:none;flex-direction:column;gap:5px;padding:8px;border-radius:8px}
+#hambtn span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+#hambtn.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+#hambtn.open span:nth-child(2){opacity:0}
+#hambtn.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+#mob-nav{position:fixed;inset:0;z-index:290;background:rgba(20,14,10,.97);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .3s}
+#mob-nav.open{opacity:1;pointer-events:all}
+#mob-nav a{font-family:var(--font-serif);font-size:1.9rem;color:#F5EEE2;padding:12px 32px;border-radius:10px;transition:background .15s}
+#mob-nav a:hover{background:rgba(255,255,255,.1)}
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#160F0A}
+.hero-photo{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1689774329109-9b70beeefc0a?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat}
+.hero-dim{position:absolute;inset:0;background:rgba(16,10,6,.72)}
+.hero-vig{position:absolute;inset:0;background:linear-gradient(105deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,0) 65%)}
+.hero-inner{position:relative;z-index:2;padding:0 5%;width:100%;margin-top:66px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hero-copy{max-width:600px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.68);margin-bottom:22px}
+.hero-eyebrow::before{content:'';width:26px;height:1px;background:rgba(255,255,255,.4)}
+.hero-copy h1{font-family:var(--font-serif);font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:700;line-height:1.06;letter-spacing:-.01em;color:#FFFFFF;text-shadow:0 2px 28px rgba(0,0,0,.45);margin-bottom:20px}
+.hero-copy h1 em{font-style:italic;font-weight:500;color:#F0A868}
+.hero-copy p{font-size:1.04rem;line-height:1.68;color:rgba(255,255,255,.82);max-width:460px;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-solid{display:inline-flex;align-items:center;gap:9px;background:var(--clay);color:#fff;padding:13px 26px;border-radius:9px;font-size:.92rem;font-weight:700;box-shadow:0 4px 22px rgba(193,98,45,.4);transition:transform .18s,box-shadow .18s,background .15s}
+.btn-solid:hover{background:var(--clay-dark);transform:translateY(-2px);box-shadow:0 8px 30px rgba(193,98,45,.45)}
+.btn-solid svg,.btn-ghost svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;flex-shrink:0}
+.btn-ghost{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:13px 26px;border-radius:9px;font-size:.92rem;font-weight:500;backdrop-filter:blur(6px);transition:background .18s,transform .18s}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.hero-pills{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.hpill{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:12px;padding:12px 16px;color:#fff;min-width:230px}
+.hpill img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.hpill-txt strong{display:block;font-size:.9rem;font-weight:600}
+.hpill-txt span{font-size:.75rem;color:rgba(255,255,255,.62)}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;color:rgba(255,255,255,.45);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.hero-scroll svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;animation:bd 2.2s ease-in-out infinite}
+@keyframes bd{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+/* ABOUT */
+#about{background:var(--white);border-bottom:1px solid var(--line)}
+.about-wrap{max-width:1260px;margin:0 auto;padding:76px 5%;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.eyebrow{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--clay-dark);margin-bottom:14px}
+.about-wrap h2{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin-bottom:16px}
+.about-wrap p{font-size:.96rem;color:var(--muted);line-height:1.72;margin-bottom:12px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.pillar{padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--cream)}
+.pillar-ico{width:34px;height:34px;border-radius:8px;background:var(--clay-pale);color:var(--clay-dark);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.pillar-ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9}
+.pillar h4{font-size:.9rem;font-weight:600;margin-bottom:3px}
+.pillar p{font-size:.79rem;color:var(--muted);line-height:1.45;margin:0}
+.photo-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-radius:16px;overflow:hidden}
+.photo-mosaic img{height:195px;object-fit:cover;transition:transform .45s ease}
+.photo-mosaic img:hover{transform:scale(1.05)}
+.photo-mosaic .wide{grid-column:1/-1;height:215px}
+/* LIVE MUSIC BAND */
+#live{background:linear-gradient(120deg,#123F30 0%,#1F6F5C 55%,#0E2B21 100%);color:#F5EEE2;padding:64px 5%}
+.live-wrap{max-width:1260px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:44px;flex-wrap:wrap}
+.live-copy{max-width:560px}
+.live-copy .eyebrow{color:#9ED9C6}
+.live-copy h2{font-family:var(--font-serif);font-size:clamp(1.7rem,3vw,2.2rem);font-weight:700;margin-bottom:14px;letter-spacing:-.01em}
+.live-copy p{font-size:.95rem;line-height:1.68;color:rgba(245,238,226,.82);margin-bottom:20px}
+.live-tags{display:flex;gap:10px;flex-wrap:wrap}
+.ltag{font-family:var(--font-mono);font-size:.72rem;padding:7px 14px;border-radius:20px;border:1px solid rgba(245,238,226,.3);color:#DCEFE7}
+.live-note{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px 22px;min-width:260px}
+.live-note svg{width:30px;height:30px;stroke:#9ED9C6;fill:none;stroke-width:1.6;flex-shrink:0}
+.live-note strong{display:block;font-size:.92rem;margin-bottom:3px}
+.live-note span{font-size:.78rem;color:rgba(245,238,226,.65);line-height:1.5}
+/* MENU */
+#menu{background:var(--cream)}
+.menu-top{max-width:1260px;margin:0 auto;padding:64px 5% 0;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.menu-top h2{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.3rem);font-weight:700;letter-spacing:-.01em}
+.search-field{position:relative}
+.search-field svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none}
+.search-field input{font-family:var(--font-sans);font-size:.88rem;padding:11px 16px 11px 40px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);width:280px;outline:none;transition:border-color .15s,box-shadow .15s}
+.search-field input:focus{border-color:var(--clay);box-shadow:0 0 0 3px rgba(193,98,45,.14)}
+.menu-layout{max-width:1260px;margin:0 auto;padding:28px 5% 80px;display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start}
+.m-sidebar{position:sticky;top:82px;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sidebar-title{padding:13px 16px 11px;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.s-group{padding:8px 0}
+.s-group-lbl{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:5px 16px 4px;opacity:.6}
+.s-item{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;cursor:pointer;border-left:3px solid transparent;font-size:.85rem;font-weight:500;color:var(--ink);transition:background .12s,border-color .12s,color .12s,padding-left .15s}
+.s-item:hover{background:var(--clay-pale);color:var(--clay-dark)}
+.s-item.on{background:var(--clay-pale);border-left-color:var(--clay);color:var(--clay-dark);font-weight:600;padding-left:18px}
+.s-item .ct{font-family:var(--font-mono);font-size:.65rem;background:var(--line);color:var(--muted);padding:1px 7px;border-radius:10px}
+.s-item.on .ct{background:var(--clay);color:#fff}
+/* MENU BODY */
+.menu-body{display:flex;flex-direction:column;gap:56px}
+.cat-section{scroll-margin-top:92px}
+.cat-hd{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.cat-ico{width:36px;height:36px;border-radius:9px;object-fit:cover;flex-shrink:0}
+.cat-hd h3{font-family:var(--font-serif);font-size:1.55rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.cat-rule{flex:1;height:1px;background:var(--line)}
+.cat-note{font-size:.84rem;color:var(--muted);margin:8px 0 20px;max-width:600px;line-height:1.55}
+.cat-note strong{color:var(--ink);font-weight:600}
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(193,98,45,.35)}
+.card-img-box{position:relative;height:172px;flex-shrink:0;background:#1A2E1C;overflow:hidden}
+.card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.card:hover .card-photo{transform:scale(1.07)}
+.card-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:linear-gradient(135deg,#8B4720 0%,#C1622D 55%,#1F6F5C 130%)}
+.card-fallback svg{width:40px;height:40px;stroke:rgba(255,255,255,.55);fill:none;stroke-width:1.4}
+.card-fallback span{font-family:var(--font-mono);font-size:.7rem;color:rgba(255,255,255,.75);text-align:center;padding:0 14px;line-height:1.4}
+.card-tags{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap;z-index:1}
+.ctag{font-family:var(--font-mono);font-size:.6rem;font-weight:600;padding:3px 8px;border-radius:20px;backdrop-filter:blur(6px)}
+.ctag-pop{background:rgba(193,98,45,.92);color:#fff}
+.ctag-house{background:rgba(31,111,92,.92);color:#fff}
+.ctag-spicy{background:rgba(155,15,15,.88);color:#fff}
+.ctag-imp{background:rgba(45,80,110,.9);color:#fff}
+.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:5px}
+.card-name{font-family:var(--font-serif);font-weight:600;font-size:.97rem;line-height:1.22}
+.card-price{font-family:var(--font-mono);font-size:.89rem;color:var(--clay-dark);font-weight:500;white-space:nowrap;flex-shrink:0}
+.card-price .tiers{display:flex;flex-direction:column;gap:0;text-align:right}
+.card-price .tiers span{font-size:.71rem;color:var(--muted);line-height:1.55}
+.card-desc{font-size:.8rem;color:#5A5048;line-height:1.47;flex:1}
+/* PILL / A-LA-CARTE BLOCKS */
+.pricebar{margin-top:6px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pricebar-row{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;font-size:.87rem;border-bottom:1px solid var(--line)}
+.pricebar-row:last-child{border-bottom:none}
+.pricebar-row span:first-child{color:var(--ink)}
+.pricebar-row span:last-child{font-family:var(--font-mono);color:var(--clay-dark);font-weight:500}
+.pricegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pricecell{background:var(--white);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.84rem}
+.pricecell span:last-child{font-family:var(--font-mono);color:var(--clay-dark);font-weight:500;white-space:nowrap}
+.subhead{font-family:var(--font-serif);font-size:1.05rem;font-weight:600;margin:26px 0 10px}
+.subhead:first-child{margin-top:0}
+.byob{margin-top:10px;padding:18px 20px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--clay);border-radius:var(--r)}
+.byob h4{font-family:var(--font-serif);font-size:1rem;font-weight:600;margin-bottom:12px}
+.byob-row{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.5;margin-bottom:8px}
+.byob-row:last-child{margin-bottom:0}
+.btag{font-family:var(--font-mono);font-size:.63rem;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap;flex-shrink:0;margin-top:2px}
+.btag-g{background:var(--clay);color:#fff}
+.btag-t{background:var(--agave);color:#fff}
+.sauce-set{margin-top:18px}
+.sauce-set .slbl{font-size:.79rem;font-weight:500;color:var(--muted);margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{font-family:var(--font-mono);font-size:.72rem;padding:5px 12px;border-radius:20px;border:1px solid var(--line);background:var(--white);color:#4A4438;cursor:default;transition:background .15s,border-color .15s,color .15s}
+.pill:hover{background:var(--clay-pale);border-color:var(--clay);color:var(--clay-dark)}
+.cat-foot{font-size:.79rem;color:var(--muted);margin-top:12px;font-style:italic}
+/* REVIEWS */
+#reviews{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:76px 5%}
+.rev-wrap{max-width:1260px;margin:0 auto}
+.rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.rev-score{display:flex;align-items:center;gap:14px}
+.rev-score-num{font-family:var(--font-serif);font-size:2.4rem;font-weight:700;line-height:1}
+.rev-stars{color:var(--clay);display:flex;gap:2px;margin-bottom:4px}
+.rev-stars svg{width:15px;height:15px;fill:currentColor}
+.rev-score-sub{font-size:.78rem;color:var(--muted)}
+.rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:36px}
+.rcard{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.rcard-stars{display:flex;gap:2px;color:var(--clay);margin-bottom:10px}
+.rcard-stars svg{width:14px;height:14px;fill:currentColor}
+.rcard p{font-size:.87rem;line-height:1.6;color:#3B342D;margin-bottom:12px}
+.rcard-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted)}
+.rcard-meta strong{color:var(--ink);font-weight:600}
+.rev-form{background:var(--clay-pale);border:1px solid rgba(193,98,45,.25);border-radius:16px;padding:28px 30px}
+.rev-form h3{font-family:var(--font-serif);font-size:1.3rem;font-weight:700;margin-bottom:6px}
+.rev-form>p{font-size:.85rem;color:var(--muted);margin-bottom:20px;line-height:1.55}
+.rf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.rf-field label{display:block;font-size:.78rem;font-weight:500;color:var(--muted);margin-bottom:5px}
+.rf-field input,.rf-field textarea,.rf-field select{width:100%;font-family:var(--font-sans);font-size:.88rem;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.rf-field input:focus,.rf-field textarea:focus,.rf-field select:focus{border-color:var(--clay);box-shadow:0 0 0 3px rgba(193,98,45,.14)}
+.rf-field textarea{resize:vertical;min-height:80px}
+.star-pick{display:flex;gap:4px}
+.star-pick button{padding:2px}
+.star-pick svg{width:24px;height:24px;stroke:var(--clay);stroke-width:1.6;fill:none;transition:fill .12s}
+.star-pick svg.on{fill:var(--clay)}
+.rf-submit{margin-top:6px;background:var(--clay);color:#fff;padding:11px 24px;border-radius:9px;font-size:.88rem;font-weight:600;transition:background .15s,transform .12s}
+.rf-submit:hover{background:var(--clay-dark);transform:translateY(-1px)}
+.rf-success{margin-top:14px;padding:11px 14px;background:var(--agave-pale);border:1px solid rgba(31,111,92,.3);color:var(--agave-dark);border-radius:8px;font-size:.83rem;display:none}
+.rf-success.show{display:block}
+.rf-links{margin-top:16px;font-size:.79rem;color:var(--muted)}
+.rf-links a{color:var(--clay-dark);font-weight:600}
+.rf-links a:hover{text-decoration:underline}
+/* INFO */
+#info{background:linear-gradient(135deg,#160F0A 0%,#241A14 55%,#0E1C1C 100%);color:#F5EEE2;padding:80px 5%}
+.info-inner{max-width:1260px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:52px}
+.info-label{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#E39A5E;margin-bottom:14px}
+.info-block h3{font-family:var(--font-serif);font-size:1.45rem;font-weight:600;margin-bottom:18px}
+.hrs{list-style:none}
+.hrs li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:.88rem}
+.hrs li:last-child{border-bottom:none}
+.hrs .day{color:rgba(245,238,226,.6)}
+.hrs .time{font-family:var(--font-mono);font-size:.8rem;color:#E39A5E}
+.hrs .today .day{color:#F5EEE2;font-weight:600}
+.hrs .today .time{color:#F0B27E;font-weight:600}
+.contacts{display:flex;flex-direction:column;gap:18px}
+.contact-row{display:flex;gap:12px;font-size:.88rem;line-height:1.6}
+.contact-row svg{width:18px;height:18px;stroke:#E39A5E;fill:none;stroke-width:1.8;flex-shrink:0;margin-top:3px}
+.contact-row a{color:#F5EEE2;transition:color .15s}
+.contact-row a:hover{color:#E39A5E}
+.social-list{display:flex;flex-direction:column;gap:10px}
+.social-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:.86rem;transition:background .15s,border-color .15s}
+.social-row:hover{background:rgba(255,255,255,.11);border-color:rgba(227,154,94,.4)}
+.social-row svg{width:18px;height:18px;stroke:#9ED9C6;fill:none;stroke-width:1.8;flex-shrink:0}
+.social-row strong{font-weight:600}
+.social-row span{display:block;font-size:.74rem;color:rgba(245,238,226,.55)}
+/* FOOTER */
+footer{background:#150E09;color:rgba(245,238,226,.45);padding:28px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.8rem}
+.footer-brand{font-family:var(--font-serif);font-size:1.05rem;color:rgba(245,238,226,.8)}
+.footer-brand em{color:#E39A5E;font-style:italic;font-weight:500}
+/* MODAL */
+#modal-bg{position:fixed;inset:0;z-index:500;background:rgba(16,10,6,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+#modal-bg.open{opacity:1;pointer-events:all}
+.modal{background:var(--white);border-radius:18px;padding:36px 40px;max-width:520px;width:100%;box-shadow:0 24px 80px rgba(0,0,0,.32);transform:translateY(16px);transition:transform .25s;position:relative}
+#modal-bg.open .modal{transform:translateY(0)}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--muted);transition:background .15s}
+.modal-close:hover{background:var(--line)}
+.modal h3{font-family:var(--font-serif);font-size:1.5rem;font-weight:700;margin-bottom:6px}
+.modal p{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:24px}
+.modal-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.modal-option{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border:1px solid var(--line);border-radius:12px;font-size:.83rem;font-weight:500;color:var(--ink);text-align:center;transition:background .15s,border-color .15s,transform .15s}
+.modal-option:hover{background:var(--clay-pale);border-color:var(--clay);color:var(--clay-dark);transform:translateY(-2px)}
+.modal-option svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.modal-option small{font-size:.73rem;color:var(--muted)}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+/* RESPONSIVE */
+@media(max-width:1100px){.about-wrap{grid-template-columns:1fr;gap:36px}.photo-mosaic .wide{height:200px}.photo-mosaic img{height:165px}.info-inner{grid-template-columns:1fr 1fr;gap:40px}.menu-layout{grid-template-columns:190px 1fr}.grid3{grid-template-columns:repeat(2,1fr)}.rev-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.menu-layout{grid-template-columns:1fr;padding:20px 5% 60px}.m-sidebar{display:none}.hero-pills{display:none}.grid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.pricegrid{grid-template-columns:repeat(2,1fr)}.live-wrap{flex-direction:column;align-items:flex-start}}
+@media(max-width:680px){#hambtn{display:flex}.nav-links{display:none}.hero-copy h1{font-size:2.05rem}.hero-copy p{font-size:.95rem}.about-wrap{padding:44px 5%}.pillars{grid-template-columns:1fr}.photo-mosaic{grid-template-columns:1fr}.photo-mosaic .wide,.photo-mosaic img{height:180px}.menu-top{padding:44px 5% 0;flex-direction:column;align-items:flex-start}.search-field input{width:100%}.grid,.grid3{grid-template-columns:1fr}.pricegrid{grid-template-columns:1fr}.info-inner{grid-template-columns:1fr;gap:32px}#info{padding:52px 5%}footer{flex-direction:column;text-align:center}.modal{padding:28px 22px}.modal-options{grid-template-columns:1fr}.rf-row{grid-template-columns:1fr}#live{padding:48px 5%}}
+@media(max-width:400px){.hero-copy h1{font-size:1.8rem}.hero-btns{flex-direction:column}.btn-solid,.btn-ghost{justify-content:center;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="logo">
+    <div class="logo-mark"><img src="data:image/jpeg;base64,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" alt="Morelos Cantina Grill logo"></div>
+    <div class="logo-words"><strong>Morelos</strong><small>Cantina Grill</small></div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#live">Live Music</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#info">Hours</a>
+    <a href="#" class="nav-cta" id="reserveBtn">Reserve a Table</a>
+  </div>
+  <button id="hambtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mob-nav">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="mob-nav" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="#about">Our Story</a>
+  <a href="#menu">Menu</a>
+  <a href="#live">Live Music</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#info">Hours &amp; Info</a>
+  <a href="#" id="reserveBtnMob">Reserve a Table</a>
+</div>
+
+<section id="hero" aria-label="Hero">
+  <div class="hero-photo" role="img" aria-label="A spread of fresh Mexican dishes"></div>
+  <div class="hero-dim" aria-hidden="true"></div>
+  <div class="hero-vig" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">Family-Owned &middot; Est. 2023 &middot; Lake Charles, LA</div>
+      <h1>Real Mexican flavor,<br>made <em>to order.</em></h1>
+      <p>Handmade salsas, fresh ceviche, and sizzling plates cooked after you order — plus a full sports bar and 2-for-1 margaritas. Come hungry, stay a while.</p>
+      <div class="hero-btns">
+        <a href="https://www.doordash.com/store/morelos-cantina-grill-lake-charles-34321577/69438546/" target="_blank" rel="noopener" class="btn-solid">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Order on DoorDash
+        </a>
+        <a href="#menu" class="btn-ghost">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+          View Full Menu
+        </a>
+      </div>
+    </div>
+    <div class="hero-pills" aria-hidden="true">
+      <div class="hpill"><img src="https://images.unsplash.com/photo-1648437595587-e6a8b0cdf1f9?auto=format&fit=crop&w=120&q=80" alt=""><div class="hpill-txt"><strong>Handmade Salsas</strong><span>Roja, verde &amp; avocado-jalapeño</span></div></div>
+      <div class="hpill"><img src="https://images.unsplash.com/photo-1756521973702-b7b496adab70?auto=format&fit=crop&w=120&q=80" alt=""><div class="hpill-txt"><strong>2-for-1 Margaritas</strong><span>Every day, full bar</span></div></div>
+      <div class="hpill"><img src="https://images.unsplash.com/photo-1570481060336-9c82d078588e?auto=format&fit=crop&w=120&q=80" alt=""><div class="hpill-txt"><strong>Sports Bar</strong><span>Wall of TVs, weekend nights</span></div></div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" role="button" tabindex="0" aria-label="Scroll down">
+    Scroll<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-wrap">
+    <div class="reveal">
+      <div class="eyebrow">Our Story</div>
+      <h2>Family-owned,<br>rooted in Moss Bluff.</h2>
+      <p>Morelos Cantina Grill opened its doors in 2023 with deep local roots and one simple goal: cook the kind of Mexican food our own family grew up on, and serve it like neighbors.</p>
+      <p>Every salsa is made in-house, every plate goes out fresh to order, and the margaritas are poured generously. Pull up a chair — you're part of the family here too.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-ico"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></div>
+          <h4>Family Recipes</h4><p>Est. 2023, built on recipes passed down and cooked fresh daily.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+          <h4>Handmade Salsas</h4><p>Roja, verde and a smoky avocado-jalapeño made in-house.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M17 7V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2"/></svg></div>
+          <h4>Full Sports Bar</h4><p>A lively lounge in back with a wall of TVs and cold beer.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-ico"><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><line x1="7" y1="2" x2="7" y2="22"/><path d="M21 15V2s-5 2-5 7v6"/><line x1="21" y1="22" x2="16" y2="22"/></svg></div>
+          <h4>Made to Order</h4><p>Every plate is fired after you order it — no heat lamps here.</p>
+        </div>
+      </div>
+    </div>
+    <div class="photo-mosaic reveal" aria-hidden="true">
+      <img class="wide" src="https://images.unsplash.com/photo-1711488735428-27c6757beb5c?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1534352956036-cd81e27dd615?auto=format&fit=crop&w=450&q=80" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1756521973702-b7b496adab70?auto=format&fit=crop&w=450&q=80" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="live">
+  <div class="live-wrap">
+    <div class="live-copy reveal">
+      <div class="eyebrow">Live &amp; Loud</div>
+      <h2>Live music, karaoke &amp; game-day energy.</h2>
+      <p>Our sports bar in back comes alive on weekend nights with live música, karaoke, and a wall of screens for every game. It's the best seat in Lake Charles for a cold beer and good company.</p>
+      <div class="live-tags">
+        <span class="ltag">Weekend Nights</span>
+        <span class="ltag">Full Bar &amp; TVs</span>
+        <span class="ltag">Karaoke</span>
+      </div>
+    </div>
+    <div class="live-note reveal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <div><strong>Follow for the lineup</strong><span>We post upcoming live music &amp; karaoke nights on Instagram and Facebook — follow along so you don't miss one.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="menu-top reveal">
+    <div><div class="eyebrow">The Full Menu</div><h2>Everything, made fresh.</h2></div>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="searchBox" placeholder="Search dishes&hellip;" autocomplete="off" aria-label="Search menu items">
+    </div>
+  </div>
+  <div class="menu-layout">
+    <aside class="m-sidebar" aria-label="Menu categories">
+      <div class="sidebar-title">Browse</div>
+      <div class="s-group">
+        <div class="s-group-lbl">To Start</div>
+        <div class="s-item" data-cat="appetizers" tabindex="0" role="button">Appetizers <span class="ct">11</span></div>
+        <div class="s-item" data-cat="salads" tabindex="0" role="button">Salads <span class="ct">5</span></div>
+        <div class="s-item" data-cat="soups" tabindex="0" role="button">Soups <span class="ct">4</span></div>
+      </div>
+      <div class="s-group">
+        <div class="s-group-lbl">Mains</div>
+        <div class="s-item" data-cat="plates" tabindex="0" role="button">Mexican Plates <span class="ct">10</span></div>
+        <div class="s-item" data-cat="burritos" tabindex="0" role="button">Burritos <span class="ct">4</span></div>
+        <div class="s-item" data-cat="tacos" tabindex="0" role="button">Tacos y Tostadas <span class="ct">7</span></div>
+        <div class="s-item" data-cat="fajitas" tabindex="0" role="button">Fajitas <span class="ct">3</span></div>
+        <div class="s-item" data-cat="favorites" tabindex="0" role="button">Favorites <span class="ct">4</span></div>
+        <div class="s-item" data-cat="steak" tabindex="0" role="button">Steak <span class="ct">1</span></div>
+      </div>
+      <div class="s-group">
+        <div class="s-group-lbl">More</div>
+        <div class="s-item" data-cat="mtmf" tabindex="0" role="button">More Than Mexican <span class="ct">7</span></div>
+        <div class="s-item" data-cat="kids" tabindex="0" role="button">Ni&ntilde;os (Kids) <span class="ct">5</span></div>
+      </div>
+      <div class="s-group" style="padding-bottom:12px">
+        <div class="s-group-lbl">&Agrave; La Carte &amp; Bar</div>
+        <div class="s-item" data-cat="alacarte" tabindex="0" role="button">&Agrave; La Carte <span class="ct">16</span></div>
+        <div class="s-item" data-cat="bar" tabindex="0" role="button">Beer &amp; Cocktails <span class="ct">40+</span></div>
+      </div>
+    </aside>
+    <main class="menu-body" id="menuBody" aria-live="polite"></main>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="rev-wrap">
+    <div class="rev-head reveal">
+      <div>
+        <div class="eyebrow">Word on the Street</div>
+        <h2 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.3rem);font-weight:700;letter-spacing:-.01em">What guests are saying</h2>
+      </div>
+      <div class="rev-score">
+        <div>
+          <div class="rev-stars">
+            <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          </div>
+          <div class="rev-score-num">4.2</div>
+        </div>
+        <div class="rev-score-sub">Average across<br>Google, Yelp &amp; DoorDash</div>
+      </div>
+    </div>
+    <div class="rev-grid reveal" id="revGrid"></div>
+    <div class="rev-form reveal">
+      <h3>Share your experience</h3>
+      <p>Tell us how your visit went — we read every one. Prefer a public review? Use the links below instead.</p>
+      <form id="reviewForm">
+        <div class="rf-row">
+          <div class="rf-field"><label for="rfName">Your name</label><input type="text" id="rfName" required></div>
+          <div class="rf-field"><label>Your rating</label>
+            <div class="star-pick" id="starPick" role="radiogroup" aria-label="Rating">
+              <button type="button" data-v="1" aria-label="1 star"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg></button>
+              <button type="button" data-v="2" aria-label="2 stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg></button>
+              <button type="button" data-v="3" aria-label="3 stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg></button>
+              <button type="button" data-v="4" aria-label="4 stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg></button>
+              <button type="button" data-v="5" aria-label="5 stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="rf-field" style="margin-bottom:12px"><label for="rfText">Your review</label><textarea id="rfText" required placeholder="Tell us about your visit..."></textarea></div>
+        <button type="submit" class="rf-submit">Submit review</button>
+        <div class="rf-success" id="rfSuccess">Thank you! Your review has been added below.</div>
+      </form>
+      <div class="rf-links">Or leave a public review on <a href="https://www.yelp.com/biz/morelos-cantina-grill-lake-charles" target="_blank" rel="noopener">Yelp</a> &middot; <a href="https://www.facebook.com/p/Morelos-Cantina-Grill-100093043087626/" target="_blank" rel="noopener">Facebook</a> &middot; <a href="https://www.doordash.com/store/morelos-cantina-grill-lake-charles-34321577/69438546/" target="_blank" rel="noopener">DoorDash</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="info-inner">
+    <div class="info-block reveal">
+      <div class="info-label">Hours</div>
+      <h3>We're Open</h3>
+      <ul class="hrs" id="hoursList">
+        <li><span class="day">Sunday</span><span class="time">8am &ndash; 4pm</span></li>
+        <li><span class="day">Monday</span><span class="time">9am &ndash; 9pm</span></li>
+        <li><span class="day">Tuesday</span><span class="time">9am &ndash; 9pm</span></li>
+        <li><span class="day">Wednesday</span><span class="time">9am &ndash; 9pm</span></li>
+        <li><span class="day">Thursday</span><span class="time">9am &ndash; 10pm</span></li>
+        <li><span class="day">Friday</span><span class="time">9am &ndash; 10pm</span></li>
+        <li><span class="day">Saturday</span><span class="time">8am &ndash; 10pm</span></li>
+      </ul>
+    </div>
+    <div class="info-block reveal">
+      <div class="info-label">Find Us</div>
+      <h3>Location &amp; Contact</h3>
+      <div class="contacts">
+        <div class="contact-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><a href="https://www.google.com/maps/search/?api=1&query=2860+US-171+Lake+Charles+LA+70611" target="_blank" rel="noopener">2860 US-171, Lake Charles, LA 70611</a></div>
+        <div class="contact-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.8a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 0h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 7.91a16 16 0 0 0 6.16 6.16l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+13379053104">(337) 905-3104</a></div>
+        <div class="contact-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:moreloscantinagrillla@gmail.com">moreloscantinagrillla@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="info-block reveal">
+      <div class="info-label">Connect</div>
+      <h3>Follow &amp; Order</h3>
+      <div class="social-list">
+        <a class="social-row" href="https://www.instagram.com/morelos_cantina_grill" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><div><strong>Instagram</strong><span>@morelos_cantina_grill</span></div></a>
+        <a class="social-row" href="https://www.facebook.com/p/Morelos-Cantina-Grill-100093043087626/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><div><strong>Facebook</strong><span>Morelos Cantina Grill</span></div></a>
+        <a class="social-row" href="https://www.doordash.com/store/morelos-cantina-grill-lake-charles-34321577/69438546/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><strong>DoorDash</strong><span>Order delivery or pickup</span></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">Morelos <em>Cantina Grill</em></span>
+  <span>Authentic Mexican, made fresh in Lake Charles.</span>
+  <span>&copy; 2026 Morelos Cantina Grill</span>
+</footer>
+
+<div id="modal-bg" role="dialog" aria-modal="true" aria-label="Reserve a table" aria-hidden="true">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <h3>Reserve a Table</h3>
+    <p>Choose how you'd like to reach us. Walk-ins are always welcome — we'll do our best to seat you.</p>
+    <div class="modal-options">
+      <a href="tel:+13379053104" class="modal-option">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.8a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 0h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 7.91a16 16 0 0 0 6.16 6.16l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Us<small>Fastest way to book</small>
+      </a>
+      <a href="https://www.facebook.com/p/Morelos-Cantina-Grill-100093043087626/" target="_blank" rel="noopener" class="modal-option">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Message Us<small>Via Facebook</small>
+      </a>
+      <a href="https://www.doordash.com/store/morelos-cantina-grill-lake-charles-34321577/69438546/" target="_blank" rel="noopener" class="modal-option">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Order Instead<small>Delivery or pickup</small>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ════════════════════════════════════════════════════════
+   PRICE EDITOR — update any number below to change it
+   everywhere on the site. Formatting is automatic.
+   ════════════════════════════════════════════════════════ */
+const PRICES = {
+  queso:8.99, quesoMeat:4.25, guacDip:9.75, shrimpCocktailSm:8.50, shrimpCocktailLg:16.99,
+  classicNachos:10.50, classicNachos1meat:15.99, classicNachos2meat:18.50, nachosTilza:18.99,
+  cevicheFish:11.50, cevicheShrimp:13.99, calamari:13.50, creamCheeseJalapenos:10.99,
+  cheeseSticks:8.75, onionRings:9.99, wings:14.50,
+  houseSalad:10.75, tacoSalad:16.50, tacoSaladShrimp:18.50, grilledSteakChickenSalad:14.75,
+  grilledShrimpSalad:16.25, buffaloChickenSalad:15.25,
+  charroBeansSm:4.25, charroBeansLg:8.50, sevenMares:19.99, menudo:15.99, caldoDeRes:15.99,
+  enchiladasVR:14.99, enchiladasQueso:16.50, mixEnchiladas:18.50, gorditas:16.50, tamales:14.50,
+  carneAsada:18.99, carnitas:18.99, milanesa:15.99, torta:13.99, tortaCubana:18.99,
+  chimichanga:16.99, fajitaBurrito:16.99, basicBurrito:16.99, shrimpBurrito:19.99,
+  tacoDoradosPollo:14.99, tostadasCeviche:14.99, tostadasCamaron:15.99, tacosGringos:15.99,
+  moreloStreetTacos:17.25, shrimpTacos:19.99, fishTacos:19.50,
+  fajitas1p:17.99, fajitas2p:25.99, fajitasShrimp1p:19.99, fajitasShrimp2p:32.99,
+  mixFajitas2p:32.99, mixFajitas1p:19.99, fajitaBowl:16.99, fajitaBowlShrimp:18.99,
+  friedGrilledShrimp:20.50, quesadillas:12.99, quesadillasMeat:14.99, quesadillasShrimp:15.99,
+  quesabirria:16.99, chilesRellenos:14.99, chilesRellenosQueso:16.50, ribeye:28.99,
+  cheeseburger:11.99, baconCheeseburger:14.99, doubleCheeseburger:16.70, chickenTenders:11.99,
+  friedChickenWrap:14.70, grilledRanchWrap:14.70, friedFish2pc:18.50, friedFish1pc6shrimp:20.50,
+  stuffedBakedPotato:16.75, stuffedBakedPotatoShrimp:18.75,
+  kidsEnchilada:5.99, kidsQuesadilla:5.99, kidsTaco:5.99, kidsHotdog:5.99, kidsTenders:5.99
+};
+const fmt = v => '$' + Number(v).toFixed(2);
+
+const FORK_SVG = '<svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><line x1="7" y1="2" x2="7" y2="22"/><path d="M21 15V2s-5 2-5 7v6"/><line x1="21" y1="22" x2="16" y2="22"/></svg>';
+const FIRE_SVG = '<svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 0 1-7 7 6.97 6.97 0 0 1-5.5-2.68"/></svg>';
+const KID_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>';
+const LEAF_SVG = '<svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>';
+const BOWL_SVG = '<svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M12 11V4M8 6l1 5M16 6l-1 5"/></svg>';
+
+const TACO_IMG = 'https://images.unsplash.com/photo-1648437595587-e6a8b0cdf1f9?auto=format&fit=crop&w=600&q=80';
+const APP_IMG  = 'https://images.unsplash.com/photo-1535567952412-219226693102?auto=format&fit=crop&w=600&q=80';
+const ENCH_IMG = 'https://images.unsplash.com/photo-1534352956036-cd81e27dd615?auto=format&fit=crop&w=600&q=80';
+const BURR_IMG = 'https://images.unsplash.com/photo-1711488735428-27c6757beb5c?auto=format&fit=crop&w=600&q=80';
+const MARG_IMG = 'https://images.unsplash.com/photo-1756521973702-b7b496adab70?auto=format&fit=crop&w=600&q=80';
+const STEAK_IMG= 'https://images.unsplash.com/photo-1570481060336-9c82d078588e?auto=format&fit=crop&w=600&q=80';
+const BURG_IMG = 'https://images.unsplash.com/photo-1636907229111-a8ac768fe6c9?auto=format&fit=crop&w=600&q=80';
+const SPREAD_IMG='https://images.unsplash.com/photo-1689774329109-9b70beeefc0a?auto=format&fit=crop&w=600&q=80';
+
+const TAG_MAP   = {pop:'ctag-pop',house:'ctag-house',spicy:'ctag-spicy',imp:'ctag-imp'};
+const TAG_LABEL = {pop:'Popular', house:'House Special', spicy:'Spicy', imp:'Shrimp Imported'};
+
+const MENU_DATA = [
+  { id:'appetizers', label:'Appetizers', gc:'grid', ci:APP_IMG,
+    note:'Served 11am to close.',
+    items:[
+      {n:'Queso', pk:'queso', tags:['pop'], icon:FORK_SVG, d:'Warm melted cheese dip. Add seasoned meat for $4.25.', i:APP_IMG, i2:SPREAD_IMG},
+      {n:'Guacamole Dip', pk:'guacDip', tags:['house'], icon:LEAF_SVG, d:'Fresh-mashed avocado, made in-house daily.', i:SPREAD_IMG, i2:APP_IMG},
+      {n:'Shrimp Cocktail', pk:'shrimpCocktailSm', tags:['imp'], icon:FORK_SVG, d:'Chilled shrimp in zesty cocktail sauce. Small or large.', i:APP_IMG, i2:TACO_IMG,
+       mp:fmt(PRICES.shrimpCocktailSm)+' / '+fmt(PRICES.shrimpCocktailLg)},
+      {n:'Classic Nachos', pk:'classicNachos', tags:['pop'], icon:FORK_SVG, d:'House-made chips, cheese, refried beans, sour cream, pico &amp; jalapeños. Add meat for $5.49+.', i:APP_IMG, i2:TACO_IMG},
+      {n:'Nachos de Tilza', pk:'nachosTilza', tags:['house','imp'], icon:FIRE_SVG, d:'Loaded with chicken, steak &amp; shrimp, beans, sour cream and pico.', i:APP_IMG, i2:BURR_IMG},
+      {n:'Ceviche Mexicano', pk:'cevicheFish', icon:LEAF_SVG, d:'Fish marinated in lime juice with tomato, onion &amp; cilantro. Shrimp available.', i:SPREAD_IMG, i2:TACO_IMG,
+       mp:fmt(PRICES.cevicheFish)+' fish / '+fmt(PRICES.cevicheShrimp)+' shrimp'},
+      {n:'Calamari', pk:'calamari', icon:FORK_SVG, d:'Fried squid served with homemade marinara, lime and garlic butter.', i:APP_IMG, i2:SPREAD_IMG},
+      {n:'Cream Cheese Jalapeños', pk:'creamCheeseJalapenos', tags:['spicy'], icon:FIRE_SVG, d:'Four fried jalapeños stuffed with cream cheese &amp; cheddar.', i:APP_IMG, i2:TACO_IMG},
+      {n:'Cheese Sticks', pk:'cheeseSticks', icon:FORK_SVG, d:'Golden-fried, served with homemade marinara.', i:APP_IMG, i2:BURR_IMG},
+      {n:'Onion Rings', pk:'onionRings', icon:FORK_SVG, d:'Crispy-battered, served with ranch dressing.', i:APP_IMG, i2:TACO_IMG},
+      {n:'Wings', pk:'wings', tags:['pop'], icon:FIRE_SVG, d:'Eight pieces with carrots, celery &amp; blue cheese or ranch.', i:APP_IMG, i2:SPREAD_IMG,
+       extra:'<div class="sauce-set"><div class="slbl">Choice of sauce</div><div class="pills"><span class="pill">Honey BBQ</span><span class="pill">Mango Habanero</span><span class="pill">Buffalo</span></div></div>'}
+    ]},
+  { id:'salads', label:'Salads', gc:'grid', ci:APP_IMG,
+    note:'Dressings: Balsamic Vinaigrette, Blue Cheese, Ranch, Italian &amp; Honey Mustard.',
+    items:[
+      {n:'House Salad', pk:'houseSalad', icon:LEAF_SVG, d:'Lettuce, tomatoes, onions, cucumbers &amp; cheese.', i:SPREAD_IMG, i2:APP_IMG},
+      {n:'Taco Salad', pk:'tacoSalad', tags:['pop'], icon:LEAF_SVG, d:'Fried flour shell with beef, steak or chicken, lettuce, tomato, cheese, sour cream &amp; guac.', i:SPREAD_IMG, i2:TACO_IMG,
+       mp:fmt(PRICES.tacoSalad)+' / '+fmt(PRICES.tacoSaladShrimp)+' shrimp'},
+      {n:'Grilled Steak or Chicken Salad', pk:'grilledSteakChickenSalad', icon:LEAF_SVG, d:'Over lettuce with tomatoes, carrots, cucumbers &amp; grilled peppers.', i:STEAK_IMG, i2:SPREAD_IMG},
+      {n:'Grilled Shrimp Salad', pk:'grilledShrimpSalad', tags:['imp'], icon:LEAF_SVG, d:'Grilled shrimp over fresh greens, carrots, cucumber &amp; peppers.', i:SPREAD_IMG, i2:APP_IMG},
+      {n:'Buffalo Chicken Salad', pk:'buffaloChickenSalad', tags:['spicy'], icon:FIRE_SVG, d:'Romaine, shredded cheese, cucumber &amp; tomato topped with spicy buffalo chicken.', i:SPREAD_IMG, i2:APP_IMG}
+    ]},
+  { id:'soups', label:'Soups', gc:'grid', ci:ENCH_IMG,
+    items:[
+      {n:'Charro Beans', pk:'charroBeansSm', icon:BOWL_SVG, d:'Slow-simmered pinto beans with bacon and spices.', i:ENCH_IMG, i2:SPREAD_IMG,
+       mp:fmt(PRICES.charroBeansSm)+' / '+fmt(PRICES.charroBeansLg)},
+      {n:'7 Mares', pk:'sevenMares', tags:['house','imp'], icon:BOWL_SVG, d:'Seafood soup with shrimp, fish, crab meat, carrots &amp; zucchini in red chile broth.', i:SPREAD_IMG, i2:TACO_IMG},
+      {n:'Menudo', pk:'menudo', icon:BOWL_SVG, d:'Traditional Mexican soup, simmered low and slow.', i:ENCH_IMG, i2:BOWL_SVG},
+      {n:'Caldo de Res', pk:'caldoDeRes', icon:BOWL_SVG, d:'Beef soup with potatoes, carrots, zucchini &amp; corn.', i:ENCH_IMG, i2:STEAK_IMG}
+    ]},
+  { id:'plates', label:'Mexican Plates', gc:'grid', ci:ENCH_IMG,
+    note:'Daily plate lunches Monday&ndash;Friday $11.99.',
+    items:[
+      {n:'Enchiladas Verdes o Rojas', pk:'enchiladasVR', tags:['pop'], icon:FORK_SVG, d:'Three corn tortillas with cheese, beef, steak or chicken, green or red sauce, rice &amp; beans.', i:ENCH_IMG, i2:SPREAD_IMG},
+      {n:'Enchiladas Con Queso', pk:'enchiladasQueso', icon:FORK_SVG, d:'Three corn tortillas topped with queso, lettuce, tomato &amp; queso fresco. Served with rice &amp; beans.', i:ENCH_IMG, i2:APP_IMG},
+      {n:'Mix Enchiladas', pk:'mixEnchiladas', tags:['house'], icon:FORK_SVG, d:'One chicken, one beef or steak, one cheese — your choice of sauce, served with rice &amp; beans.', i:ENCH_IMG, i2:SPREAD_IMG},
+      {n:'Gorditas', pk:'gorditas', icon:FORK_SVG, d:'Two stuffed fluffy corn tortillas — steak, chicken, beef, carnitas or al pastor.', i:ENCH_IMG, i2:BURR_IMG},
+      {n:'Tamales', pk:'tamales', icon:FORK_SVG, d:'Two chicken or pork tamales with rice, pico de gallo &amp; guacamole salad.', i:ENCH_IMG, i2:SPREAD_IMG},
+      {n:'Carne Asada', pk:'carneAsada', tags:['pop'], icon:FIRE_SVG, d:'Grilled seasoned flank steak with guac salad, sour cream, pico, rice, beans &amp; a cactus.', i:STEAK_IMG, i2:ENCH_IMG},
+      {n:'Carnitas', pk:'carnitas', icon:FIRE_SVG, d:'Slow-cooked pork stuffed in tortillas with sour cream, guacamole salad &amp; pico.', i:STEAK_IMG, i2:ENCH_IMG},
+      {n:'Plato de Milanesa', pk:'milanesa', icon:FORK_SVG, d:'Mexican-style chicken fried, served with house salad and rice &amp; beans or fries.', i:BURG_IMG, i2:ENCH_IMG},
+      {n:'Torta', pk:'torta', icon:FORK_SVG, d:'Mexican po\u2019boy with ham, weiner sausage or milanesa, tomato, mayo, beans, cheese &amp; jalapeños.', i:BURG_IMG, i2:ENCH_IMG},
+      {n:'Torta de Cubana', pk:'tortaCubana', tags:['house'], icon:FORK_SVG, d:'Ham, weiner sausage, milanesa, beans, tomato, lettuce, jalapeños, avocado &amp; queso oaxaca.', i:BURG_IMG, i2:ENCH_IMG}
+    ],
+    foot:'Some dishes may contain peanuts or other nuts — please ask your server. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.'},
+  { id:'burritos', label:'Burritos', gc:'grid', ci:BURR_IMG,
+    items:[
+      {n:'Chimichanga', pk:'chimichanga', tags:['pop'], icon:FORK_SVG, d:'Fried burrito with chicken or steak, mozzarella &amp; beans, topped with queso sauce.', i:BURR_IMG, i2:ENCH_IMG},
+      {n:'Fajita Burrito', pk:'fajitaBurrito', icon:FORK_SVG, d:'Chicken, steak or beef with grilled peppers, onions, tomatoes, beans &amp; rice, topped with queso.', i:BURR_IMG, i2:STEAK_IMG},
+      {n:'Basic Burrito', pk:'basicBurrito', icon:FORK_SVG, d:'Steak, chicken or beef with cheese, beans, rice, lettuce, sour cream, tomato &amp; guac. Lengua or al pastor available.', i:BURR_IMG, i2:ENCH_IMG},
+      {n:'Shrimp Burrito', pk:'shrimpBurrito', tags:['imp'], icon:FORK_SVG, d:'Shrimp, lettuce, cheddar, pico de gallo &amp; chipotle sauce.', i:BURR_IMG, i2:TACO_IMG}
+    ]},
+  { id:'tacos', label:'Tacos y Tostadas', gc:'grid', ci:TACO_IMG,
+    items:[
+      {n:'Taco Dorados de Pollo', pk:'tacoDoradosPollo', icon:FORK_SVG, d:'Three fried corn tortillas stuffed with chicken, topped with sour cream, tomato, lettuce &amp; queso fresco.', i:TACO_IMG, i2:APP_IMG},
+      {n:'Tostadas de Ceviche de Pescado', pk:'tostadasCeviche', icon:LEAF_SVG, d:'Two fried tortillas topped with fish marinated in lime, pico, avocado &amp; mayo.', i:TACO_IMG, i2:SPREAD_IMG},
+      {n:'Tostadas de Camarón', pk:'tostadasCamaron', tags:['imp'], icon:FORK_SVG, d:'Two fried corn tortillas with cooked shrimp, mayonnaise, pico de gallo &amp; avocado.', i:TACO_IMG, i2:SPREAD_IMG},
+      {n:'Tacos de Gringos', pk:'tacosGringos', icon:FORK_SVG, d:'Three crispy or soft tortillas with chicken, steak or ground beef, tomato, lettuce, cheese &amp; sour cream.', i:TACO_IMG, i2:BURR_IMG},
+      {n:'Morelos Street Tacos', pk:'moreloStreetTacos', tags:['pop','house'], icon:FIRE_SVG, d:'Five small tortillas — steak, chicken, ground beef, al pastor, carnitas, barbacoa, chicharrón or lengua.', i:TACO_IMG, i2:SPREAD_IMG},
+      {n:'Shrimp Tacos', pk:'shrimpTacos', tags:['imp'], icon:FORK_SVG, d:'Three soft flour tacos with lettuce, pico, cheese &amp; chipotle sauce.', i:TACO_IMG, i2:APP_IMG},
+      {n:'Fish Tacos', pk:'fishTacos', icon:FORK_SVG, d:'Three soft flour tacos with lettuce, pico, cheese &amp; chipotle sauce.', i:TACO_IMG, i2:SPREAD_IMG}
+    ]},
+  { id:'fajitas', label:'Fajitas', gc:'grid3', ci:STEAK_IMG,
+    items:[
+      {n:'Fajitas', pk:'fajitas1p', tags:['pop'], icon:FIRE_SVG, d:'Sizzling steak or chicken with refried beans, rice, pico, tortillas, sour cream &amp; guac salad.', i:STEAK_IMG, i2:BURR_IMG,
+       mp:fmt(PRICES.fajitas1p)+' / '+fmt(PRICES.fajitas2p)+' for 2'},
+      {n:'Mix Fajitas', pk:'mixFajitas1p', tags:['imp'], icon:FIRE_SVG, d:'Two meats or chicken, steak &amp; shrimp with rice, pico, tortillas &amp; guac salad.', i:STEAK_IMG, i2:TACO_IMG,
+       mp:fmt(PRICES.mixFajitas1p)+' / '+fmt(PRICES.mixFajitas2p)+' for 2'},
+      {n:'Fajita Bowl', pk:'fajitaBowl', icon:FIRE_SVG, d:'Rice, queso, grilled peppers &amp; onions with grilled chicken or steak in a taco shell.', i:STEAK_IMG, i2:BURR_IMG}
+    ]},
+  { id:'favorites', label:'Favorites', gc:'grid', ci:APP_IMG,
+    items:[
+      {n:'Fried or Grilled Shrimp', pk:'friedGrilledShrimp', tags:['imp'], icon:FORK_SVG, d:'With your choice of two sides.', i:TACO_IMG, i2:SPREAD_IMG},
+      {n:'Quesadillas', pk:'quesadillas', tags:['pop'], icon:FORK_SVG, d:'Flour tortilla with cheese, guac salad, pico, sour cream, rice &amp; beans. Add steak, chicken or shrimp.', i:BURR_IMG, i2:ENCH_IMG},
+      {n:'Quesabirria Ahogada', pk:'quesabirria', tags:['house'], icon:FIRE_SVG, d:'Cheese-crisped tortillas dipped in rich birria consommé.', i:STEAK_IMG, i2:ENCH_IMG},
+      {n:'Chiles Rellenos', pk:'chilesRellenos', icon:FIRE_SVG, d:'Grilled poblano stuffed with ground beef or cheese, rice &amp; beans, tomato or red chile sauce. Try it topped with queso.', i:ENCH_IMG, i2:APP_IMG}
+    ]},
+  { id:'steak', label:'Steak', gc:'grid3', ci:STEAK_IMG,
+    pre:'<div class="byob"><h4>Choose two sides</h4><div class="sauce-set"><div class="pills"><span class="pill">Grilled Vegetables</span><span class="pill">Mashed Potatoes &amp; Gravy</span><span class="pill">Baked Potato</span><span class="pill">House Salad</span><span class="pill">French Fries</span><span class="pill pill-bbq">Sweet Potato Fries +$3.50</span><span class="pill">Guacamole</span><span class="pill">Beans</span><span class="pill">Rice</span></div></div></div>',
+    items:[
+      {n:'Ribeye', pk:'ribeye', tags:['house'], icon:FIRE_SVG, d:'Grilled ribeye served with two sides of your choice.', i:STEAK_IMG, i2:BURG_IMG}
+    ]},
+  { id:'mtmf', label:'More Than Mexican Foods', gc:'grid', ci:BURG_IMG,
+    items:[
+      {n:'Cheeseburger', pk:'cheeseburger', icon:FORK_SVG, d:'Lettuce, tomato, onion, pickles, mayo, mustard &amp; American cheese with seasoned fries.', i:BURG_IMG, i2:SPREAD_IMG},
+      {n:'Bacon Cheeseburger', pk:'baconCheeseburger', tags:['pop'], icon:FIRE_SVG, d:'Lettuce, tomato, onion, pickles, mayo, mustard, cheese &amp; bacon with seasoned fries.', i:BURG_IMG, i2:APP_IMG},
+      {n:'Double Meat Cheeseburger', pk:'doubleCheeseburger', icon:FORK_SVG, d:'Double patty with lettuce, tomato, onion, pickles, mayo, mustard &amp; American cheese.', i:BURG_IMG, i2:STEAK_IMG},
+      {n:'Chicken Tenders', pk:'chickenTenders', icon:FORK_SVG, d:'Hand-breaded chicken tenders.', i:BURG_IMG, i2:APP_IMG},
+      {n:'Fried Chicken Wrap', pk:'friedChickenWrap', tags:['spicy'], icon:FIRE_SVG, d:'Buffalo or mango habanero fried chicken with lettuce, tomato, onion &amp; cheddar in a flour tortilla, with fries.', i:BURG_IMG, i2:TACO_IMG},
+      {n:'Grilled Ranch Chicken Wrap', pk:'grilledRanchWrap', icon:FORK_SVG, d:'Grilled chicken with ranch, lettuce, tomato, onion &amp; mozzarella, with seasoned fries.', i:BURG_IMG, i2:TACO_IMG},
+      {n:'Fried Fish &amp; Shrimp', pk:'friedFish2pc', tags:['imp'], icon:FORK_SVG, d:'Two piece fish, or one fish with six shrimp, served with two sides.', i:TACO_IMG, i2:SPREAD_IMG,
+       mp:fmt(PRICES.friedFish2pc)+' / '+fmt(PRICES.friedFish1pc6shrimp)}
+    ]},
+  { id:'kids', label:'Ni\u00f1os (Kids)', gc:'grid3', ci:APP_IMG,
+    note:'Choice of chicken, steak, ground beef or cheese where noted. Served with a small drink.',
+    items:[
+      {n:'Kids Enchilada', pk:'kidsEnchilada', icon:KID_SVG, d:'With rice &amp; beans.', i:ENCH_IMG, i2:APP_IMG},
+      {n:'Kids Quesadilla', pk:'kidsQuesadilla', icon:KID_SVG, d:'With rice &amp; beans.', i:BURR_IMG, i2:APP_IMG},
+      {n:'Kids Taco', pk:'kidsTaco', icon:KID_SVG, d:'Hard or soft, with rice &amp; beans.', i:TACO_IMG, i2:APP_IMG},
+      {n:'Kids Hot Dog', pk:'kidsHotdog', icon:KID_SVG, d:'With seasoned fries.', i:BURG_IMG, i2:APP_IMG},
+      {n:'Kids Chicken Tenders', pk:'kidsTenders', icon:KID_SVG, d:'With seasoned fries.', i:BURG_IMG, i2:APP_IMG}
+    ]}
+];
+
+function buildCard(item) {
+  const tags = (item.tags||[]).map(t=>`<span class="ctag ${TAG_MAP[t]}">${TAG_LABEL[t]}</span>`).join('');
+  const price = item.mp ? `<span class="card-price">${item.mp}</span>` : `<span class="card-price">${fmt(PRICES[item.pk])}</span>`;
+  const name = item.n;
+  const search = (name + ' ' + item.d).toLowerCase().replace(/<[^>]+>/g,'');
+  return `<article class="card" data-search="${search}">
+    <div class="card-img-box">
+      <img class="card-photo" src="${item.i}" alt="${name.replace(/&amp;/g,'&')}" loading="lazy"
+        onerror="this.src='${item.i2}';this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='flex'}">
+      <div class="card-fallback">${item.icon}<span>${name.replace(/&amp;/g,'&')}</span></div>
+      ${tags?`<div class="card-tags">${tags}</div>`:''}
+    </div>
+    <div class="card-body">
+      <div class="card-top"><span class="card-name">${name}</span>${price}</div>
+      <p class="card-desc">${item.d}</p>
+      ${item.extra||''}
+    </div>
+  </article>`;
+}
+
+function buildSection(cat) {
+  return `<section class="cat-section reveal" id="${cat.id}">
+    <div class="cat-hd">
+      <img class="cat-ico" src="${cat.ci}" alt="" loading="lazy">
+      <h3>${cat.label}</h3><div class="cat-rule"></div>
+    </div>
+    ${cat.note?`<p class="cat-note">${cat.note}</p>`:''}
+    ${cat.pre||''}
+    <div class="${cat.gc||'grid'}">${cat.items.map(buildCard).join('')}</div>
+    ${cat.foot?`<p class="cat-foot">${cat.foot}</p>`:''}
+  </section>`;
+}
+
+document.getElementById('menuBody').innerHTML = MENU_DATA.map(buildSection).join('') + `
+<section class="cat-section reveal" id="alacarte">
+  <div class="cat-hd"><h3>&Agrave; La Carte</h3><div class="cat-rule"></div></div>
+  <p class="cat-note">Build your own plate, one piece at a time.</p>
+  <div class="pricegrid">
+    <div class="pricecell"><span>Ground Beef Taco</span><span>$3.99</span></div>
+    <div class="pricecell"><span>Chicken Taco</span><span>$3.99</span></div>
+    <div class="pricecell"><span>Steak Taco</span><span>$3.99</span></div>
+    <div class="pricecell"><span>Street Taco</span><span>$3.99</span></div>
+    <div class="pricecell"><span>Shrimp Taco</span><span>$5.99</span></div>
+    <div class="pricecell"><span>Fish Taco</span><span>$5.99</span></div>
+    <div class="pricecell"><span>Cheese Quesadilla</span><span>$6.99</span></div>
+    <div class="pricecell"><span>Chicken Quesadilla</span><span>$7.99</span></div>
+    <div class="pricecell"><span>Steak Quesadilla</span><span>$7.99</span></div>
+    <div class="pricecell"><span>Shrimp Quesadilla</span><span>$9.99</span></div>
+    <div class="pricecell"><span>Enchilada</span><span>$3.99</span></div>
+    <div class="pricecell"><span>Tamale</span><span>$3.99</span></div>
+    <div class="pricecell"><span>Gordita</span><span>$3.99</span></div>
+    <div class="pricecell"><span>Baked Potato</span><span>$3.99</span></div>
+    <div class="pricecell"><span>Refried Beans</span><span>$4.99</span></div>
+    <div class="pricecell"><span>Rice</span><span>$4.99</span></div>
+    <div class="pricecell"><span>French Fries</span><span>$5.99</span></div>
+    <div class="pricecell"><span>Sweet Potato Fries</span><span>$6.99</span></div>
+  </div>
+</section>
+<section class="cat-section reveal" id="bar">
+  <div class="cat-hd"><h3>Beer &amp; Cocktails</h3><div class="cat-rule"></div></div>
+  <p class="cat-note">Full bar, 2-for-1 margaritas &amp; frozen drinks made fresh.</p>
+
+  <div class="subhead">Bottled &amp; Canned Beer</div>
+  <div class="pricegrid">
+    <div class="pricecell"><span>Modelo</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Modelo Negra</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Corona Extra</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Corona Premier</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Victoria</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Dos XX</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Pacifico</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Sol</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Heineken</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Bohemia</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Shiner Bock</span><span>$4.50</span></div>
+    <div class="pricecell"><span>Miller Light</span><span>$4.25</span></div>
+    <div class="pricecell"><span>Michelob Ultra</span><span>$4.25</span></div>
+    <div class="pricecell"><span>Bud Light</span><span>$4.25</span></div>
+    <div class="pricecell"><span>Coors Light</span><span>$4.25</span></div>
+    <div class="pricecell"><span>Budweiser</span><span>$4.25</span></div>
+    <div class="pricecell"><span>Twisted Tea</span><span>$4.75</span></div>
+    <div class="pricecell"><span>Purple Haze</span><span>$4.75</span></div>
+    <div class="pricecell"><span>White Claw (Mango/Blackberry/Black Cherry)</span><span>$5.25</span></div>
+    <div class="pricecell"><span>TRULY (Wild Berry/Strawberry Lemonade)</span><span>$5.25</span></div>
+  </div>
+
+  <div class="subhead">Draft Beer</div>
+  <div class="pricegrid">
+    <div class="pricecell"><span>Miller Light</span><span>$4.00</span></div>
+    <div class="pricecell"><span>Michelob Ultra</span><span>$4.00</span></div>
+    <div class="pricecell"><span>Coors Light</span><span>$4.00</span></div>
+    <div class="pricecell"><span>Blue Moon</span><span>$4.50</span></div>
+    <div class="pricecell"><span>Modelo Especial</span><span>$4.50</span></div>
+  </div>
+
+  <div class="subhead">Margaritas <span style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);font-weight:400">— 2x1 all day</span></div>
+  <div class="pricegrid">
+    <div class="pricecell"><span>Original</span><span>$4.99</span></div>
+    <div class="pricecell"><span>Strawberry</span><span>$5.99</span></div>
+    <div class="pricecell"><span>Mango</span><span>$5.99</span></div>
+    <div class="pricecell"><span>Peach</span><span>$5.99</span></div>
+    <div class="pricecell"><span>Guava</span><span>$5.99</span></div>
+    <div class="pricecell"><span>White Sangria</span><span>$5.99</span></div>
+    <div class="pricecell"><span>Red Sangria</span><span>$5.99</span></div>
+    <div class="pricecell"><span>Passionfruit</span><span>$5.99</span></div>
+  </div>
+
+  <div class="subhead">Large Margaritas</div>
+  <div class="pricegrid">
+    <div class="pricecell"><span>Original</span><span>$9.99</span></div>
+    <div class="pricecell"><span>Any Flavor</span><span>$10.99</span></div>
+  </div>
+
+  <div class="subhead">Frozen Drinks</div>
+  <div class="pricegrid">
+    <div class="pricecell"><span>Guava, Peach, Piña Colada, Milkshake, Sangria &amp; Daiquiris — Small</span><span>$5.99</span></div>
+    <div class="pricecell"><span>Same flavors — Large</span><span>$9.99</span></div>
+  </div>
+
+  <div class="subhead">Mixed Drinks</div>
+  <div class="pricegrid">
+    <div class="pricecell"><span>Michelada</span><span>$7.99</span></div>
+    <div class="pricecell"><span>Sex on the Beach</span><span>$7.90</span></div>
+    <div class="pricecell"><span>Sunrise Tequila</span><span>$7.90</span></div>
+    <div class="pricecell"><span>Mojitos</span><span>$7.90</span></div>
+    <div class="pricecell"><span>Paloma</span><span>$11.99</span></div>
+    <div class="pricecell"><span>Top Shelf Margarita</span><span>Ask server</span></div>
+  </div>
+  <p class="cat-foot">New drinks added regularly — ask your server what's fresh.</p>
+</section>`;
+
+/* Search */
+const searchBox = document.getElementById('searchBox');
+searchBox.addEventListener('input', () => {
+  const q = searchBox.value.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(c => { c.hidden = !!q && !c.dataset.search.includes(q); });
+  document.querySelectorAll('.cat-section').forEach(s => {
+    const cards = s.querySelectorAll('.card');
+    if (!cards.length) { s.hidden = false; return; }
+    s.hidden = !!q && ![...cards].some(c => !c.hidden);
+  });
+});
+
+/* Sidebar IntersectionObserver */
+const sideItems = document.querySelectorAll('.s-item');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) sideItems.forEach(n => n.classList.toggle('on', n.dataset.cat === e.target.id));
+  });
+}, { rootMargin:'-15% 0px -70% 0px', threshold:0 });
+document.querySelectorAll('.cat-section').forEach(c => io.observe(c));
+sideItems.forEach(item => {
+  item.addEventListener('click', () => document.getElementById(item.dataset.cat)?.scrollIntoView({behavior:'smooth',block:'start'}));
+  item.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click();} });
+});
+
+/* Nav stuck state */
+window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('stuck', scrollY > 60), {passive:true});
+
+/* Mobile nav */
+const menuButton = document.getElementById('hambtn');
+const mobileNavigationOverlay = document.getElementById('mob-nav');
+function toggleMobileNav(forceClose) {
+  const opening = forceClose ? false : !menuButton.classList.contains('open');
+  menuButton.classList.toggle('open', opening);
+  menuButton.setAttribute('aria-expanded', String(opening));
+  mobileNavigationOverlay.classList.toggle('open', opening);
+  mobileNavigationOverlay.setAttribute('aria-hidden', String(!opening));
+  document.body.style.overflow = opening ? 'hidden' : '';
+}
+menuButton.addEventListener('click', () => toggleMobileNav());
+mobileNavigationOverlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMobileNav(true)));
+document.addEventListener('keydown', e => { if(e.key==='Escape') toggleMobileNav(true); });
+
+/* Reservation modal */
+const modalBg = document.getElementById('modal-bg');
+function openModal(e) { e.preventDefault(); modalBg.classList.add('open'); modalBg.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+function closeModal() { modalBg.classList.remove('open'); modalBg.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+['reserveBtn','reserveBtnMob'].forEach(id => document.getElementById(id)?.addEventListener('click', openModal));
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modalBg.addEventListener('click', e => { if(e.target===modalBg) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape' && modalBg.classList.contains('open')) closeModal(); });
+
+/* Today's hours */
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+document.querySelectorAll('#hoursList li').forEach(li => {
+  if(li.querySelector('.day')?.textContent.trim() === DAYS[new Date().getDay()]) li.classList.add('today');
+});
+
+/* ══ Reviews ══ */
+const STAR_SVG = '<svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>';
+let REVIEWS = [
+  {name:'Google review', rating:5, text:'The street tacos are seasoned perfectly every single time — hands down the best in Lake Charles.'},
+  {name:'Yelp review', rating:5, text:'Spotless dining room and a genuinely friendly team. Well-run from the moment you walk in.'},
+  {name:'DoorDash review', rating:5, text:'Everything is made fresh to order and special requests are always followed exactly — impressive consistency.'},
+  {name:'Google review', rating:5, text:'The sports bar in back is nicer than anywhere else in town. Great spot for game day with the whole crew.'}
+];
+function starsHTML(n){ let h=''; for(let i=0;i<5;i++){ h += `<svg viewBox="0 0 20 20" style="${i<n?'':'opacity:.25'}"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>`; } return h; }
+function renderReviews(){
+  document.getElementById('revGrid').innerHTML = REVIEWS.map(r => `
+    <div class="rcard">
+      <div class="rcard-stars">${starsHTML(r.rating)}</div>
+      <p>${r.text}</p>
+      <div class="rcard-meta"><strong>${r.name}</strong><span>${r.when||''}</span></div>
+    </div>`).join('');
+}
+renderReviews();
+
+let pickedStars = 5;
+const starPick = document.getElementById('starPick');
+function paintStars(){ starPick.querySelectorAll('svg').forEach((s,i)=>s.classList.toggle('on', i < pickedStars)); }
+paintStars();
+starPick.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => { pickedStars = parseInt(btn.dataset.v); paintStars(); });
+});
+
+document.getElementById('reviewForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('rfName').value.trim() || 'Guest';
+  const text = document.getElementById('rfText').value.trim();
+  if(!text) return;
+  REVIEWS.unshift({name: name, rating: pickedStars, text: text, when:'Just now'});
+  renderReviews();
+  document.getElementById('rfSuccess').classList.add('show');
+  this.reset();
+  pickedStars = 5; paintStars();
+  setTimeout(()=>document.getElementById('rfSuccess').classList.remove('show'), 4000);
+});
+
+/* Scroll reveal */
+const revObs = new IntersectionObserver((entries, obs) => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);} });
+}, {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+</script>
+</body>
+</html>
